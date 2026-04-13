@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>FullDash — Market Intelligence Platform</title>
+  <meta name="description" content="FullDash centraliza inteligencia de mercado, análisis SEO, precios y tendencias en un único dashboard de alto rendimiento."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+:root{
+  --c-bg:#050810;--c-bg-1:#080c18;--c-bg-2:#0d1220;--c-bg-3:#111828;
+  --c-border:rgba(255,255,255,.06);--c-border-2:rgba(255,255,255,.10);
+  --c-border-act:rgba(86,171,248,.4);
+  --c-blue:#56abf8;--c-blue-2:#3b8de8;
+  --c-violet:#8b7fff;--c-violet-2:#6c5ce7;
+  --c-teal:#2dd4bf;--c-green:#34d399;--c-amber:#fbbf24;--c-red:#f87171;
+  --c-fg:#eef2ff;--c-fg-2:#94a3b8;--c-fg-3:#475569;--c-fg-4:#1e293b;
+  --g-brand:linear-gradient(135deg,#56abf8 0%,#8b7fff 100%);
+  --g-card:linear-gradient(145deg,rgba(255,255,255,.035) 0%,rgba(255,255,255,.008) 100%);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.5);
+  --shadow-md:0 4px 16px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.3);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.6),0 4px 20px rgba(0,0,0,.4);
+  --shadow-glow:0 0 60px rgba(86,171,248,.15),0 0 120px rgba(139,127,255,.08);
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-2xl:40px;
+  --f-head:'Sora',system-ui,sans-serif;--f-body:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--c-bg);color:var(--c-fg);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+
+/* ORBS */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(100px);animation:orbFloat 20s ease-in-out infinite}
+.bg-orb--1{width:800px;height:800px;background:radial-gradient(circle,rgba(86,171,248,.08) 0%,transparent 70%);top:-20%;left:-10%;animation-duration:25s}
+.bg-orb--2{width:600px;height:600px;background:radial-gradient(circle,rgba(139,127,255,.07) 0%,transparent 70%);top:30%;right:-10%;animation-delay:-8s}
+.bg-orb--3{width:500px;height:500px;background:radial-gradient(circle,rgba(45,212,191,.05) 0%,transparent 70%);bottom:10%;left:20%;animation-delay:-14s;animation-duration:22s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.05)}66%{transform:translate(-30px,20px) scale(0.96)}}
+
+/* LAYOUT */
+.container{max-width:1180px;margin:0 auto;padding:0 28px}
+.section{padding:112px 0}
+.section--sm{padding:72px 0}
+
+/* NAVBAR */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0;transition:all .3s var(--ease)}
+.nav::before{content:'';position:absolute;inset:0;background:rgba(5,8,16,0);backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:all .3s var(--ease)}
+.nav.is-scrolled::before{background:rgba(5,8,16,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom-color:var(--c-border)}
+.nav__wrap{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative;z-index:1}
+.nav__logo{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-size:1.2rem;font-weight:800;letter-spacing:-.025em}
+.nav__logo-mark{width:32px;height:32px;background:var(--g-brand);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.85rem;box-shadow:0 0 20px rgba(86,171,248,.3)}
+.nav__logo-text{background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav__menu{display:flex;align-items:center;gap:2px}
+.nav__link{padding:8px 16px;font-size:.875rem;font-weight:500;color:var(--c-fg-2);border-radius:var(--r-sm);transition:color .2s,background .2s}
+.nav__link:hover{color:var(--c-fg);background:rgba(255,255,255,.04)}
+.nav__actions{display:flex;gap:10px;align-items:center}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-body);font-size:.9rem;font-weight:600;padding:11px 24px;border-radius:var(--r-md);border:none;cursor:pointer;transition:all .22s var(--ease);white-space:nowrap;position:relative;overflow:hidden;text-decoration:none}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
+.btn:hover::after{background:rgba(255,255,255,.07)}
+.btn--sm{padding:8px 16px;font-size:.8rem;border-radius:var(--r-sm)}
+.btn--lg{padding:15px 32px;font-size:1rem}
+.btn--xl{padding:18px 40px;font-size:1.05rem;border-radius:var(--r-lg)}
+.btn--ghost{background:rgba(255,255,255,.04);color:var(--c-fg-2);border:1px solid var(--c-border-2)}
+.btn--ghost:hover{color:var(--c-fg);border-color:var(--c-border-act)}
+.btn--primary{background:var(--g-brand);color:#050810;box-shadow:0 4px 20px rgba(86,171,248,.35)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(86,171,248,.5)}
+.btn--primary:active{transform:translateY(0)}
+.btn--outline{background:transparent;color:var(--c-fg);border:1px solid var(--c-border-2)}
+.btn--outline:hover{border-color:var(--c-border-act);background:rgba(86,171,248,.05);color:var(--c-blue)}
+.btn__arrow{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:rgba(0,0,0,.15);border-radius:50%;transition:transform .2s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(3px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero__bg{position:absolute;inset:0;pointer-events:none}
+.hero__bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 100%)}
+.hero__bg-glow{position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:1000px;height:600px;background:radial-gradient(ellipse,rgba(86,171,248,.12) 0%,rgba(139,127,255,.06) 40%,transparent 70%)}
+.hero__inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(86,171,248,.08);border:1px solid rgba(86,171,248,.2);border-radius:100px;padding:7px 18px;font-size:.75rem;font-weight:700;color:var(--c-blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
+.hero__eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--c-blue);box-shadow:0 0 8px var(--c-blue);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero__title{font-family:var(--f-head);font-size:clamp(2.8rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin-bottom:24px}
+.hero__title .line-2{display:block;background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero__sub{font-size:1.1rem;color:var(--c-fg-2);line-height:1.75;max-width:500px;margin-bottom:40px}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero__social-proof{display:flex;align-items:center;gap:12px;margin-top:32px}
+.hero__avatars{display:flex}
+.hero__avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--c-bg);margin-left:-10px;font-size:.75rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:#050810;background:var(--g-brand)}
+.hero__avatar:first-child{margin-left:0}
+.hero__sp-text{font-size:.85rem;color:var(--c-fg-2)}
+.hero__sp-text strong{color:var(--c-fg);font-weight:600}
+
+/* DASHBOARD MOCKUP */
+.hero__visual{position:relative}
+.dash-wrap{perspective:1400px}
+.dash-card{background:var(--c-bg-2);border:1px solid var(--c-border-2);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg),var(--shadow-glow);transform:rotateY(-8deg) rotateX(3deg);transition:transform .6s var(--ease)}
+.dash-wrap:hover .dash-card{transform:rotateY(-3deg) rotateX(1deg)}
+.dash-topbar{display:flex;align-items:center;gap:12px;padding:16px 20px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--c-border)}
+.dash-dots{display:flex;gap:7px}
+.dash-dot{width:11px;height:11px;border-radius:50%}
+.dash-dot:nth-child(1){background:#f87171}
+.dash-dot:nth-child(2){background:#fbbf24}
+.dash-dot:nth-child(3){background:#34d399}
+.dash-tabs{display:flex;gap:2px;margin-left:8px}
+.dash-tab{padding:5px 14px;border-radius:6px;font-size:.72rem;font-weight:600;color:var(--c-fg-3)}
+.dash-tab.active{background:rgba(86,171,248,.12);color:var(--c-blue)}
+.dash-body{padding:20px;display:grid;gap:14px}
+.dash-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dash-metric{background:rgba(255,255,255,.025);border:1px solid var(--c-border);border-radius:var(--r-md);padding:14px 16px}
+.dm-label{font-size:.65rem;font-weight:600;color:var(--c-fg-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.dm-value{font-family:var(--f-head);font-size:1.5rem;font-weight:700;line-height:1;margin-bottom:5px}
+.dm-value.grad{background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dm-delta{font-size:.68rem;display:flex;align-items:center;gap:4px}
+.dm-delta.up{color:var(--c-green)}.dm-delta.dn{color:var(--c-red)}
+.dash-chart{background:rgba(255,255,255,.02);border:1px solid var(--c-border);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:10px}
+.dc-head{display:flex;justify-content:space-between;align-items:center}
+.dc-title{font-size:.75rem;font-weight:600;color:var(--c-fg-2)}
+.dc-legend{display:flex;gap:12px}
+.dc-leg{display:flex;align-items:center;gap:5px;font-size:.65rem;color:var(--c-fg-3)}
+.dc-leg-dot{width:7px;height:7px;border-radius:50%}
+.dc-bars{display:flex;align-items:flex-end;gap:4px;height:76px;overflow:hidden}
+.dc-group{flex:1;display:flex;gap:2px;align-items:flex-end}
+.dc-bar{flex:1;border-radius:3px 3px 0 0;animation:growBar .8s var(--ease) both}
+@keyframes growBar{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.dc-bar.a{background:linear-gradient(180deg,var(--c-blue),rgba(86,171,248,.3))}
+.dc-bar.b{background:linear-gradient(180deg,var(--c-violet),rgba(139,127,255,.3))}
+.dash-table{background:rgba(255,255,255,.015);border:1px solid var(--c-border);border-radius:var(--r-md);overflow:hidden}
+.dt-row{display:grid;grid-template-columns:2.2fr 1fr 1fr .9fr;gap:8px;padding:9px 14px;font-size:.72rem;border-bottom:1px solid var(--c-border);align-items:center}
+.dt-row:last-child{border-bottom:none}
+.dt-row.hd{color:var(--c-fg-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.63rem}
+.dt-row.bd{color:var(--c-fg-2)}
+.dt-row.bd:hover{background:rgba(255,255,255,.02)}
+.pill{display:inline-block;padding:2px 10px;border-radius:100px;font-size:.62rem;font-weight:700}
+.pill-g{background:rgba(52,211,153,.12);color:var(--c-green)}
+.pill-r{background:rgba(248,113,113,.12);color:var(--c-red)}
+.pill-b{background:rgba(86,171,248,.12);color:var(--c-blue)}
+
+/* FLOATING BADGES */
+.hero__float{position:absolute;background:rgba(13,18,32,.92);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:14px 18px;backdrop-filter:blur(12px);box-shadow:var(--shadow-md);animation:floatY 5s ease-in-out infinite}
+.hero__float--1{top:-12%;left:-8%;animation-delay:0s}
+.hero__float--2{bottom:4%;right:-6%;animation-delay:-2.5s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hf-label{font-size:.63rem;font-weight:600;color:var(--c-fg-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.hf-value{font-family:var(--f-head);font-size:1.1rem;font-weight:700;line-height:1}
+.hf-value.g{background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hf-sub{font-size:.68rem;color:var(--c-green);margin-top:3px}
+
+/* TRUST */
+.trust{padding:36px 0;border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);position:relative;z-index:1}
+.trust__inner{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
+.trust__sep{font-size:.72rem;font-weight:600;color:var(--c-fg-3);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.trust__logos{display:flex;gap:36px;align-items:center;flex-wrap:wrap;justify-content:center}
+.trust__logo-item{font-size:.82rem;font-weight:700;color:var(--c-fg-3);opacity:.4;letter-spacing:.04em;transition:opacity .2s}
+.trust__logo-item:hover{opacity:.75}
+
+/* NUMBERS */
+.numbers{position:relative;z-index:1}
+.numbers__grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--c-border);border-radius:var(--r-xl);overflow:hidden}
+.numbers__item{padding:44px 36px;text-align:center;border-right:1px solid var(--c-border);background:var(--g-card);position:relative;overflow:hidden}
+.numbers__item:last-child{border-right:none}
+.numbers__item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g-brand);opacity:0;transition:opacity .3s}
+.numbers__item:hover::before{opacity:1}
+.numbers__val{font-family:var(--f-head);font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:10px;background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.numbers__label{font-size:.88rem;color:var(--c-fg-2)}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:72px}
+.sh__tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--c-blue);margin-bottom:18px}
+.sh__tag-line{display:inline-block;width:24px;height:2px;background:var(--g-brand);border-radius:1px}
+.sh__title{font-family:var(--f-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:20px}
+.sh__title .accent{background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sh__sub{font-size:1.05rem;color:var(--c-fg-2);max-width:580px;margin:0 auto;line-height:1.75}
+
+/* FEATURES BENTO */
+.features-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.fb-card{background:var(--g-card);border:1px solid var(--c-border);border-radius:var(--r-xl);padding:36px;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.fb-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--g-brand);opacity:0;transition:opacity .3s}
+.fb-card:hover{border-color:var(--c-border-act);transform:translateY(-4px);box-shadow:var(--shadow-md),0 0 30px rgba(86,171,248,.06)}
+.fb-card:hover::before{opacity:1}
+.fb-card--1{grid-column:span 4}.fb-card--2{grid-column:span 4}.fb-card--3{grid-column:span 4}
+.fb-card--4{grid-column:span 6}.fb-card--5{grid-column:span 6}
+.fb-card--6{grid-column:span 12}
+.fb-icon{width:52px;height:52px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:22px}
+.fb-icon-blue{background:rgba(86,171,248,.12)}.fb-icon-violet{background:rgba(139,127,255,.12)}
+.fb-icon-teal{background:rgba(45,212,191,.12)}.fb-icon-amber{background:rgba(251,191,36,.12)}
+.fb-icon-green{background:rgba(52,211,153,.12)}.fb-icon-red{background:rgba(248,113,113,.12)}
+.fb-title{font-family:var(--f-head);font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.fb-desc{font-size:.9rem;color:var(--c-fg-2);line-height:1.7}
+.fb-card--6 .fb-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.fb-vis{background:rgba(255,255,255,.02);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:20px;display:grid;gap:8px}
+.fb-vis-row{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;padding:8px 12px;font-size:.72rem;color:var(--c-fg-2);border-radius:var(--r-sm)}
+.fb-vis-row:hover{background:rgba(255,255,255,.03)}
+.fb-vis-row.h{color:var(--c-fg-3);font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+/* HOW IT WORKS */
+.hiw{background:var(--c-bg-1);position:relative}
+.hiw::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hiw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.hiw-connector{position:absolute;top:40px;left:calc(33.33% + 0px);right:calc(33.33% + 0px);height:1px;background:linear-gradient(90deg,transparent,var(--c-border-act),transparent);pointer-events:none}
+.hiw-step{padding:40px 32px;border-right:1px solid var(--c-border);transition:background .2s}
+.hiw-step:last-child{border-right:none}
+.hiw-step:hover{background:rgba(255,255,255,.015)}
+.hiw-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(86,171,248,.08);border:1px solid rgba(86,171,248,.2);font-family:var(--f-head);font-size:1.1rem;font-weight:800;color:var(--c-blue);margin-bottom:24px;position:relative}
+.hiw-num::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(86,171,248,.15);animation:spinSlow 20s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hiw-title{font-family:var(--f-head);font-size:1.1rem;font-weight:700;margin-bottom:12px}
+.hiw-desc{font-size:.9rem;color:var(--c-fg-2);line-height:1.7}
+.hiw-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.hiw-tag{padding:4px 12px;border-radius:100px;font-size:.68rem;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--c-border-2);color:var(--c-fg-2)}
+
+/* COMPARISON TABLE */
+.compare-wrap{overflow-x:auto;border:1px solid var(--c-border);border-radius:var(--r-xl)}
+.compare-table{width:100%;border-collapse:collapse;min-width:720px}
+.compare-table th{padding:20px 24px;font-family:var(--f-head);font-size:.9rem;font-weight:700;text-align:left;background:rgba(255,255,255,.025);border-bottom:1px solid var(--c-border)}
+.compare-table th:not(:first-child){text-align:center}
+.compare-table th.featured{background:rgba(86,171,248,.08);color:var(--c-blue)}
+.compare-table td{padding:16px 24px;font-size:.88rem;color:var(--c-fg-2);border-bottom:1px solid var(--c-border)}
+.compare-table td:not(:first-child){text-align:center}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(255,255,255,.015)}
+.compare-table td.featured{background:rgba(86,171,248,.04)}
+.check{color:var(--c-green)}.cross{color:var(--c-fg-4)}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.pc{background:var(--g-card);border:1px solid var(--c-border);border-radius:var(--r-xl);padding:36px 32px 32px;transition:border-color .25s,box-shadow .25s;position:relative}
+.pc:hover{border-color:var(--c-border-act);box-shadow:var(--shadow-md)}
+.pc--feat{background:linear-gradient(145deg,rgba(86,171,248,.08) 0%,rgba(139,127,255,.05) 100%);border-color:rgba(86,171,248,.28);box-shadow:0 0 80px rgba(86,171,248,.1),var(--shadow-md);transform:scale(1.04);z-index:1}
+.pc--feat:hover{box-shadow:0 0 100px rgba(86,171,248,.18),var(--shadow-lg)}
+.pc-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--g-brand);color:#050810;font-size:.68rem;font-weight:800;padding:5px 20px;border-radius:100px;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;box-shadow:0 4px 16px rgba(86,171,248,.4)}
+.pc-plan{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--c-fg-2);margin-bottom:12px}
+.pc-price{display:flex;align-items:flex-start;gap:4px;margin-bottom:6px}
+.pc-currency{font-family:var(--f-head);font-size:1.4rem;font-weight:700;margin-top:8px;color:var(--c-fg-2)}
+.pc-amount{font-family:var(--f-head);font-size:3.4rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pc-period{font-size:.85rem;color:var(--c-fg-3);margin-bottom:28px}
+.pc-divider{border:none;border-top:1px solid var(--c-border);margin:24px 0}
+.pc-features{display:grid;gap:11px;margin-bottom:28px}
+.pc-feature{display:flex;align-items:flex-start;gap:12px;font-size:.88rem;color:var(--c-fg-2)}
+.pc-feature::before{content:'✓';flex-shrink:0;width:18px;height:18px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--c-green);margin-top:2px}
+.pc-feature.off{color:var(--c-fg-3)}
+.pc-feature.off::before{content:'–';background:rgba(255,255,255,.03);border-color:var(--c-border);color:var(--c-fg-3)}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--g-card);border:1px solid var(--c-border);border-radius:var(--r-xl);padding:32px;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s}
+.testi-card:hover{border-color:var(--c-border-act);box-shadow:0 0 30px rgba(86,171,248,.06)}
+.testi-stars{display:flex;gap:3px;margin-bottom:20px}
+.testi-star{width:16px;height:16px;background:var(--c-amber);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.testi-quote{font-size:.95rem;color:var(--c-fg-2);line-height:1.75;font-style:italic;margin-bottom:24px;flex:1;position:relative;padding-left:16px}
+.testi-quote::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--g-brand);border-radius:1px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:42px;height:42px;border-radius:50%;background:var(--g-brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#050810;flex-shrink:0}
+.testi-name{font-size:.88rem;font-weight:700}
+.testi-role{font-size:.75rem;color:var(--c-fg-3)}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:0 auto;display:grid;gap:10px}
+.faq-item{background:var(--g-card);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(86,171,248,.2)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;gap:16px;cursor:pointer;font-size:.95rem;font-weight:600;user-select:none;transition:color .2s}
+.faq-q:hover,.faq-item.open .faq-q{color:var(--c-blue)}
+.faq-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--c-fg-2);transition:transform .25s var(--ease),background .2s}
+.faq-item.open .faq-icon{transform:rotate(180deg);background:rgba(86,171,248,.1);color:var(--c-blue)}
+.faq-a{display:none;padding:0 28px 22px;font-size:.9rem;color:var(--c-fg-2);line-height:1.75;border-top:1px solid var(--c-border)}
+.faq-item.open .faq-a{display:block;padding-top:18px}
+
+/* CTA */
+.cta-section{position:relative;overflow:hidden}
+.cta-card{background:linear-gradient(135deg,rgba(86,171,248,.09) 0%,rgba(139,127,255,.07) 100%);border:1px solid rgba(86,171,248,.18);border-radius:var(--r-2xl);padding:96px 64px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:-80%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(86,171,248,.07) 0%,transparent 70%);pointer-events:none}
+.cta-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--c-blue);margin-bottom:24px;position:relative;z-index:1}
+.cta-title{font-family:var(--f-head);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:20px;position:relative;z-index:1}
+.cta-sub{font-size:1.05rem;color:var(--c-fg-2);margin-bottom:40px;position:relative;z-index:1;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.cta-note{margin-top:18px;font-size:.8rem;color:var(--c-fg-3);position:relative;z-index:1}
+.cta-note span{color:var(--c-blue)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--c-border);padding:72px 0 36px;background:var(--c-bg-1)}
+.footer__main{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;gap:56px;margin-bottom:60px}
+.footer__brand-logo{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-size:1.15rem;font-weight:800;margin-bottom:16px}
+.footer__brand-mark{width:30px;height:30px;border-radius:8px;background:var(--g-brand);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.footer__brand-name{background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer__desc{font-size:.88rem;color:var(--c-fg-3);line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer__socials{display:flex;gap:10px}
+.footer__social{width:36px;height:36px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--c-fg-2);transition:all .2s}
+.footer__social:hover{background:rgba(86,171,248,.1);border-color:var(--c-border-act);color:var(--c-blue)}
+.footer__col-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--c-fg-2);margin-bottom:18px}
+.footer__links{display:grid;gap:10px}
+.footer__link{font-size:.88rem;color:var(--c-fg-3);transition:color .2s}
+.footer__link:hover{color:var(--c-fg)}
+.footer__bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--c-border);flex-wrap:wrap;gap:12px}
+.footer__copy{font-size:.8rem;color:var(--c-fg-3)}
+.footer__legal{display:flex;gap:20px}
+.footer__legal a{font-size:.8rem;color:var(--c-fg-3);transition:color .2s}
+.footer__legal a:hover{color:var(--c-fg)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero__inner{grid-template-columns:1fr;gap:56px}
+  .hero__visual{max-width:620px;margin:0 auto;width:100%}
+  .hero__float--1,.hero__float--2{display:none}
+  .features-bento .fb-card--1,.features-bento .fb-card--2,.features-bento .fb-card--3{grid-column:span 6}
+  .features-bento .fb-card--6 .fb-inner{grid-template-columns:1fr}
+  .pricing-grid{max-width:460px;margin:0 auto;grid-template-columns:1fr}
+  .pc--feat{transform:none}
+  .numbers__grid{grid-template-columns:repeat(2,1fr)}
+  .footer__main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav__menu{display:none}.section{padding:72px 0}
+  .dash-card{transform:none}
+  .features-bento .fb-card--4,.features-bento .fb-card--5,.features-bento .fb-card--1,.features-bento .fb-card--2,.features-bento .fb-card--3{grid-column:span 12}
+  .testi-grid{grid-template-columns:1fr}
+  .hiw-steps{grid-template-columns:1fr}
+  .hiw-step{border-right:none;border-bottom:1px solid var(--c-border)}
+  .hiw-step:last-child{border-bottom:none}
+  .hiw-connector{display:none}
+  .cta-card{padding:56px 28px}
+  .hero__cta{flex-direction:column}
+  .btn--xl{width:100%}
+  .footer__main{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .numbers__grid{grid-template-columns:1fr}
+  .dash-metrics{grid-template-columns:1fr 1fr}
+}
+
+/* ICON COLORS */
+.fb-icon-blue svg{color:var(--c-blue)}
+.fb-icon-violet svg{color:var(--c-violet)}
+.fb-icon-teal svg{color:var(--c-teal)}
+.fb-icon-amber svg{color:var(--c-amber)}
+.fb-icon-green svg{color:var(--c-green)}
+.fb-icon-red svg{color:var(--c-red)}
+.nav__logo-mark svg,.footer__brand-mark svg{color:#050810}
+
+/* MOBILE MENU */
+.nav__hamburger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:var(--r-sm);cursor:pointer;background:transparent;border:none;transition:background .2s}
+.nav__hamburger:hover{background:rgba(255,255,255,.06)}
+.nav__hamburger span{display:block;width:22px;height:2px;background:var(--c-fg-2);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav__hamburger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav__hamburger.is-open span:nth-child(2){opacity:0}
+.nav__hamburger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(5,8,16,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:88px 28px 40px;flex-direction:column;gap:0}
+.mobile-menu.is-open{display:flex}
+.mobile-menu__link{font-family:var(--f-head);font-size:1.4rem;font-weight:700;color:var(--c-fg-2);padding:18px 0;border-bottom:1px solid var(--c-border);transition:color .2s;cursor:pointer;touch-action:manipulation;text-decoration:none}
+.mobile-menu__link:hover{color:var(--c-fg)}
+.mobile-menu__actions{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+
+/* TOUCH + CURSOR */
+.btn,.nav__link,.nav__logo,.footer__link,.footer__legal a,.footer__social,.faq-q,.trust__logo-item{touch-action:manipulation}
+
+/* FOCUS VISIBLE */
+:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px;border-radius:3px}
+.btn:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px;box-shadow:0 0 0 4px rgba(86,171,248,.2)}
+.faq-q:focus-visible{outline:2px solid var(--c-blue);outline-offset:-2px;border-radius:var(--r-lg)}
+a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+
+/* REDUCE MOTION */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .hiw-num::after{animation:none}
+  .hero__eyebrow-dot{animation:none}
+  html{scroll-behavior:auto}
+}
+
+@media(max-width:768px){
+  .nav__hamburger{display:flex}
+  .nav__actions .btn--ghost{display:none}
+}
+  </style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+</div>
+
+<header>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav__wrap">
+        <a href="#" class="nav__logo">
+          <div class="nav__logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <span class="nav__logo-text">FullDash</span>
+        </a>
+        <ul class="nav__menu">
+          <li><a href="#features" class="nav__link">Funcionalidades</a></li>
+          <li><a href="#how-it-works" class="nav__link">Cómo funciona</a></li>
+          <li><a href="#pricing" class="nav__link">Precios</a></li>
+          <li><a href="#testimonials" class="nav__link">Clientes</a></li>
+          <li><a href="#faq" class="nav__link">FAQ</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a href="#pricing" class="btn btn--ghost btn--sm">Ver planes</a>
+          <a href="#cta" class="btn btn--primary btn--sm">Empezar gratis <span class="btn__arrow">→</span></a>
+          <button class="nav__hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <a href="#features" class="mobile-menu__link" onclick="closeMobileMenu()">Funcionalidades</a>
+  <a href="#how-it-works" class="mobile-menu__link" onclick="closeMobileMenu()">Cómo funciona</a>
+  <a href="#pricing" class="mobile-menu__link" onclick="closeMobileMenu()">Precios</a>
+  <a href="#testimonials" class="mobile-menu__link" onclick="closeMobileMenu()">Clientes</a>
+  <a href="#faq" class="mobile-menu__link" onclick="closeMobileMenu()">FAQ</a>
+  <div class="mobile-menu__actions">
+    <a href="#pricing" class="btn btn--ghost btn--lg" onclick="closeMobileMenu()">Ver planes</a>
+    <a href="#cta" class="btn btn--primary btn--lg" onclick="closeMobileMenu()">Empezar gratis <span class="btn__arrow">→</span></a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__bg-glow"></div>
+  </div>
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          Plataforma de Market Intelligence
+        </div>
+        <h1 class="hero__title">
+          Gana en el mercado
+          <span class="line-2">con datos que<br>importan.</span>
+        </h1>
+        <p class="hero__sub">FullDash centraliza precios de competidores, productos más vendidos, auditorías SEO y tendencias en un único dashboard. Decisiones más rápidas. Ventaja real.</p>
+        <div class="hero__cta">
+          <a href="#cta" class="btn btn--primary btn--xl">Probar 14 días gratis <span class="btn__arrow">→</span></a>
+          <a href="#how-it-works" class="btn btn--outline btn--xl">Ver demo</a>
+        </div>
+        <div class="hero__social-proof">
+          <div class="hero__avatars">
+            <div class="hero__avatar">CM</div>
+            <div class="hero__avatar">AL</div>
+            <div class="hero__avatar">SV</div>
+            <div class="hero__avatar">+</div>
+          </div>
+          <span class="hero__sp-text"><strong>+200 equipos</strong> ya toman mejores decisiones</span>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__float hero__float--1">
+          <div class="hf-label">Índice SEO promedio</div>
+          <div class="hf-value g">84 / 100</div>
+          <div class="hf-sub">▲ +7 pts esta semana</div>
+        </div>
+        <div class="hero__float hero__float--2">
+          <div class="hf-label">Precio vs competencia</div>
+          <div class="hf-value">−6.2%</div>
+          <div class="hf-sub" style="color:var(--c-amber)">3 productos fuera de rango</div>
+        </div>
+        <div class="dash-wrap">
+          <div class="dash-card">
+            <div class="dash-topbar">
+              <div class="dash-dots"><div class="dash-dot"></div><div class="dash-dot"></div><div class="dash-dot"></div></div>
+              <div class="dash-tabs">
+                <div class="dash-tab active">Precios</div>
+                <div class="dash-tab">SEO</div>
+                <div class="dash-tab">Trends</div>
+              </div>
+            </div>
+            <div class="dash-body">
+              <div class="dash-metrics">
+                <div class="dash-metric"><div class="dm-label">Score SEO</div><div class="dm-value grad">84</div><div class="dm-delta up">▲ +7 pts</div></div>
+                <div class="dash-metric"><div class="dm-label">Precio avg</div><div class="dm-value">$127</div><div class="dm-delta dn">▼ −3% comp.</div></div>
+                <div class="dash-metric"><div class="dm-label">Top sellers</div><div class="dm-value grad">48</div><div class="dm-delta up">▲ +12</div></div>
+              </div>
+              <div class="dash-chart">
+                <div class="dc-head">
+                  <span class="dc-title">Evolución de precios — 8 semanas</span>
+                  <div class="dc-legend">
+                    <div class="dc-leg"><div class="dc-leg-dot" style="background:var(--c-blue)"></div>Mi tienda</div>
+                    <div class="dc-leg"><div class="dc-leg-dot" style="background:var(--c-violet)"></div>Competencia</div>
+                  </div>
+                </div>
+                <div class="dc-bars">
+                  <div class="dc-group"><div class="dc-bar a" style="height:45%;animation-delay:.0s"></div><div class="dc-bar b" style="height:60%;animation-delay:.05s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:55%;animation-delay:.1s"></div><div class="dc-bar b" style="height:65%;animation-delay:.15s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:50%;animation-delay:.2s"></div><div class="dc-bar b" style="height:70%;animation-delay:.25s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:65%;animation-delay:.3s"></div><div class="dc-bar b" style="height:68%;animation-delay:.35s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:58%;animation-delay:.4s"></div><div class="dc-bar b" style="height:72%;animation-delay:.45s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:72%;animation-delay:.5s"></div><div class="dc-bar b" style="height:75%;animation-delay:.55s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:80%;animation-delay:.6s"></div><div class="dc-bar b" style="height:78%;animation-delay:.65s"></div></div>
+                  <div class="dc-group"><div class="dc-bar a" style="height:88%;animation-delay:.7s"></div><div class="dc-bar b" style="height:82%;animation-delay:.75s"></div></div>
+                </div>
+              </div>
+              <div class="dash-table">
+                <div class="dt-row hd"><span>Producto</span><span>Mi precio</span><span>Competencia</span><span>Estado</span></div>
+                <div class="dt-row bd"><span>Parfum A 100ml</span><span>$89.90</span><span>$95.00</span><span><span class="pill pill-g">−6%</span></span></div>
+                <div class="dt-row bd"><span>Parfum B 50ml</span><span>$54.50</span><span>$48.00</span><span><span class="pill pill-r">+14%</span></span></div>
+                <div class="dt-row bd"><span>Gift Set Deluxe</span><span>$129.00</span><span>$130.00</span><span><span class="pill pill-b">Par</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="container">
+    <div class="trust__inner">
+      <span class="trust__sep">Datos de</span>
+      <div class="trust__logos">
+        <span class="trust__logo-item">Google Search Console</span>
+        <span class="trust__logo-item">Google Trends</span>
+        <span class="trust__logo-item">Shopify</span>
+        <span class="trust__logo-item">WooCommerce</span>
+        <span class="trust__logo-item">MercadoLibre</span>
+        <span class="trust__logo-item">Tienda Nube</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<section class="section--sm numbers">
+  <div class="container">
+    <div class="numbers__grid reveal">
+      <div class="numbers__item"><div class="numbers__val" data-target="6">6</div><div class="numbers__label">Módulos de análisis</div></div>
+      <div class="numbers__item"><div class="numbers__val" data-target="100">100+</div><div class="numbers__label">Métricas rastreadas</div></div>
+      <div class="numbers__item"><div class="numbers__val">&lt;5 min</div><div class="numbers__label">Setup a primer reporte</div></div>
+      <div class="numbers__item"><div class="numbers__val" data-target="200">200+</div><div class="numbers__label">Equipos activos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>Funcionalidades<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">Todo lo que necesitas para<br><span class="accent">dominar tu mercado</span></h2>
+      <p class="sh__sub">Seis módulos especializados que trabajan juntos para darte visibilidad total sobre precios, catálogo, SEO y tendencias.</p>
+    </header>
+    <div class="features-bento">
+      <article class="fb-card fb-card--1 reveal"><div class="fb-icon fb-icon-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3 class="fb-title">Comparativa de Precios</h3><p class="fb-desc">Scraping en tiempo real de precios de la competencia. Alertas automáticas cuando tu precio queda fuera de rango de mercado.</p></article>
+      <article class="fb-card fb-card--2 reveal reveal-delay-1"><div class="fb-icon fb-icon-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><h3 class="fb-title">Top Más Vendidos</h3><p class="fb-desc">Ranking de productos top por tienda competidora. Identifica qué marcas y categorías dominan antes de tomar decisiones de catálogo.</p></article>
+      <article class="fb-card fb-card--3 reveal reveal-delay-2"><div class="fb-icon fb-icon-teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3 class="fb-title">Análisis SEO</h3><p class="fb-desc">Auditoría técnica página a página, score de visibilidad, issues críticos y comparativa directa contra tus competidores.</p></article>
+      <article class="fb-card fb-card--4 reveal"><div class="fb-icon fb-icon-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><h3 class="fb-title">Inteligencia de Mercado</h3><p class="fb-desc">Análisis cruzado de precio por mililitro, detección de novedades de la competencia, gaps de catálogo no explotados y recomendaciones SEO generadas automáticamente.</p></article>
+      <article class="fb-card fb-card--5 reveal reveal-delay-1"><div class="fb-icon fb-icon-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><h3 class="fb-title">Tendencias & Google Search Console</h3><p class="fb-desc">Google Trends por lotes integrado con tu GSC. Detecta oportunidades de búsqueda y keywords con CTR bajo que deberías atacar antes que la competencia.</p></article>
+      <article class="fb-card fb-card--6 reveal">
+        <div class="fb-inner">
+          <div><div class="fb-icon fb-icon-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3 class="fb-title">Evolución en el Tiempo</h3><p class="fb-desc">Historial automático de cada análisis. Visualiza cómo evolucionan tus precios, posicionamiento SEO y populares semana a semana. Exporta a Excel con un clic.</p></div>
+          <div class="fb-vis" aria-hidden="true">
+            <div class="fb-vis-row h"><span>Fecha</span><span>Precio avg</span><span>Score SEO</span><span>Top sellers</span><span>Δ</span></div>
+            <div class="fb-vis-row"><span>Apr 01</span><span>$118.40</span><span>74</span><span>41</span><span style="color:var(--c-green)">▲</span></div>
+            <div class="fb-vis-row"><span>Apr 07</span><span>$121.20</span><span>78</span><span>44</span><span style="color:var(--c-green)">▲</span></div>
+            <div class="fb-vis-row"><span>Apr 14</span><span>$127.00</span><span>84</span><span>48</span><span style="color:var(--c-green)">▲</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw section" id="how-it-works">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>Cómo funciona<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">De cero a insights<br><span class="accent">en menos de 5 minutos</span></h2>
+      <p class="sh__sub">Sin configuraciones complejas. Sin APIs que conectar manualmente. Sin trabajo manual.</p>
+    </header>
+    <div class="hiw-steps">
+      <div class="hiw-connector" aria-hidden="true"></div>
+      <div class="hiw-step reveal"><div class="hiw-num">01</div><h3 class="hiw-title">Ingresa tus competidores</h3><p class="hiw-desc">Agrega las URLs de tu tienda y las de tus competidores. FullDash detecta automáticamente la plataforma y el tipo de catálogo.</p><div class="hiw-tags"><span class="hiw-tag">Shopify</span><span class="hiw-tag">WooCommerce</span><span class="hiw-tag">Custom</span></div></div>
+      <div class="hiw-step reveal reveal-delay-1"><div class="hiw-num">02</div><h3 class="hiw-title">Ejecuta el análisis</h3><p class="hiw-desc">El motor de scraping recopila precios, populares y datos SEO en paralelo. Todo en segundos, sin instalaciones adicionales.</p><div class="hiw-tags"><span class="hiw-tag">Scraping paralelo</span><span class="hiw-tag">Rate limiting</span><span class="hiw-tag">Cache inteligente</span></div></div>
+      <div class="hiw-step reveal reveal-delay-2"><div class="hiw-num">03</div><h3 class="hiw-title">Decide con datos</h3><p class="hiw-desc">El dashboard cruza toda la información y te entrega insights accionables. Ajusta precios, rellena gaps, mejora SEO. Exporta a Excel en un clic.</p><div class="hiw-tags"><span class="hiw-tag">Exportación Excel</span><span class="hiw-tag">Historial automático</span><span class="hiw-tag">Alertas</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section--sm" id="compare">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>Comparativa<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">FullDash vs. <span class="accent">hacer todo a mano</span></h2>
+    </header>
+    <div class="compare-wrap reveal">
+      <table class="compare-table">
+        <thead><tr><th>Capacidad</th><th class="featured">FullDash</th><th>Hojas de cálculo</th><th>Herramientas SEO genéricas</th></tr></thead>
+        <tbody>
+          <tr><td>Precios de competidores en tiempo real</td><td class="featured"><span class="check">✓</span> Automático</td><td><span class="cross">✕</span> Manual</td><td><span class="cross">✕</span> No incluido</td></tr>
+          <tr><td>Top vendidos por tienda competidora</td><td class="featured"><span class="check">✓</span> Automático</td><td><span class="cross">✕</span> No aplica</td><td><span class="cross">✕</span> No aplica</td></tr>
+          <tr><td>Auditoría SEO técnica</td><td class="featured"><span class="check">✓</span> Incluida</td><td><span class="cross">✕</span> No aplica</td><td><span class="check">✓</span> Parcial</td></tr>
+          <tr><td>Integración Google Search Console</td><td class="featured"><span class="check">✓</span> Nativa</td><td><span class="cross">✕</span> No aplica</td><td><span class="check">✓</span> En algunos</td></tr>
+          <tr><td>Detección de gaps de catálogo</td><td class="featured"><span class="check">✓</span> Automático</td><td><span class="cross">✕</span> Manual/lento</td><td><span class="cross">✕</span> No aplica</td></tr>
+          <tr><td>Historial y evolución temporal</td><td class="featured"><span class="check">✓</span> Automático</td><td><span class="cross">✕</span> Manual</td><td><span class="cross">✕</span> Limitado</td></tr>
+          <tr><td>Tiempo de configuración</td><td class="featured"><span class="check">✓</span> &lt;5 minutos</td><td>~3 horas</td><td>~30 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--c-bg-1)">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>Precios<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">Planes para cada<br><span class="accent">escala de negocio</span></h2>
+      <p class="sh__sub">Todos los planes incluyen 14 días de prueba gratis. Sin tarjeta de crédito. Sin sorpresas.</p>
+    </header>
+    <div class="pricing-grid">
+      <div class="pc reveal">
+        <div class="pc-plan">Starter</div>
+        <div class="pc-price"><span class="pc-currency">$</span><span class="pc-amount">49</span></div>
+        <div class="pc-period">por mes · 1 usuario</div>
+        <hr class="pc-divider"/>
+        <ul class="pc-features">
+          <li class="pc-feature">3 competidores monitoreados</li>
+          <li class="pc-feature">Comparativa de precios diaria</li>
+          <li class="pc-feature">Top 20 vendidos por tienda</li>
+          <li class="pc-feature">Auditoría SEO básica</li>
+          <li class="pc-feature">Exportación a Excel</li>
+          <li class="pc-feature off">Inteligencia de mercado</li>
+          <li class="pc-feature off">Google Trends + GSC</li>
+          <li class="pc-feature off">Historial 12 meses</li>
+        </ul>
+        <a href="#cta" class="btn btn--outline" style="width:100%">Empezar prueba gratuita</a>
+      </div>
+      <div class="pc pc--feat reveal reveal-delay-1">
+        <span class="pc-badge">Más popular</span>
+        <div class="pc-plan">Pro</div>
+        <div class="pc-price"><span class="pc-currency">$</span><span class="pc-amount">129</span></div>
+        <div class="pc-period">por mes · 3 usuarios</div>
+        <hr class="pc-divider"/>
+        <ul class="pc-features">
+          <li class="pc-feature">10 competidores monitoreados</li>
+          <li class="pc-feature">Scraping bajo demanda en tiempo real</li>
+          <li class="pc-feature">Top vendidos completo</li>
+          <li class="pc-feature">Auditoría SEO avanzada + comparativa</li>
+          <li class="pc-feature">Inteligencia de mercado completa</li>
+          <li class="pc-feature">Google Trends & GSC integrado</li>
+          <li class="pc-feature">Historial 12 meses + exportación</li>
+          <li class="pc-feature">Alertas de precio y cambios SEO</li>
+        </ul>
+        <a href="#cta" class="btn btn--primary" style="width:100%">Empezar prueba gratuita</a>
+      </div>
+      <div class="pc reveal reveal-delay-2">
+        <div class="pc-plan">Enterprise</div>
+        <div class="pc-price" style="align-items:center"><span class="pc-amount" style="font-size:2.2rem">Custom</span></div>
+        <div class="pc-period">por mes · usuarios ilimitados</div>
+        <hr class="pc-divider"/>
+        <ul class="pc-features">
+          <li class="pc-feature">Competidores ilimitados</li>
+          <li class="pc-feature">Scraping prioritario y continuo</li>
+          <li class="pc-feature">Módulos personalizados</li>
+          <li class="pc-feature">SLA garantizado 99.9%</li>
+          <li class="pc-feature">Onboarding y training dedicado</li>
+          <li class="pc-feature">API de datos REST</li>
+          <li class="pc-feature">Historial ilimitado</li>
+          <li class="pc-feature">Soporte 24/7 con SLA</li>
+        </ul>
+        <a href="mailto:ventas@fulldash.io" class="btn btn--ghost" style="width:100%">Hablar con ventas →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>Testimonios<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">Lo que dicen quienes<br><span class="accent">ya usan FullDash</span></h2>
+    </header>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+        <blockquote class="testi-quote">"Antes tardábamos 3 horas cada semana copiando precios a mano en una planilla. Ahora en 10 minutos tenemos el análisis completo con visualizaciones listas para presentarle al equipo."</blockquote>
+        <div class="testi-author"><div class="testi-av">CM</div><div><div class="testi-name">Carla Moreno</div><div class="testi-role">CMO · Boutique de perfumería</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+        <blockquote class="testi-quote">"El módulo de inteligencia de mercado nos mostró un gap de catálogo que estábamos dejando pasar. Lo lanzamos y fue nuestro producto más vendido del trimestre. ROI inmediato."</blockquote>
+        <div class="testi-author"><div class="testi-av">AL</div><div><div class="testi-name">Andrés Lorca</div><div class="testi-role">Founder · E-commerce de cosméticos</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+        <blockquote class="testi-quote">"El análisis SEO comparativo nos hizo entender por qué un competidor nos pasaba en Google. Implementamos las recomendaciones y subimos 8 posiciones en solo 6 semanas."</blockquote>
+        <div class="testi-author"><div class="testi-av">SV</div><div><div class="testi-name">Sofía Varela</div><div class="testi-role">Digital Lead · Retail beauty chain</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--c-bg-1)">
+  <div class="container">
+    <header class="sh">
+      <div class="sh__tag"><span class="sh__tag-line"></span>FAQ<span class="sh__tag-line"></span></div>
+      <h2 class="sh__title">Preguntas <span class="accent">frecuentes</span></h2>
+    </header>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿Necesito instalar algo para usar FullDash?<span class="faq-icon">▾</span></div><div class="faq-a">No. FullDash es 100% web. Accedes desde el navegador, configuras tus URLs en minutos y los análisis corren en nuestros servidores. Sin instalaciones, sin scripts en tu sitio.</div></div>
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿Qué plataformas de e-commerce son compatibles?<span class="faq-icon">▾</span></div><div class="faq-a">Actualmente soportamos Shopify, WooCommerce, MercadoLibre y sitios personalizados. Tienda Nube y VTEX están en hoja de ruta para Q3 2026.</div></div>
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿Con qué frecuencia se actualizan los datos?<span class="faq-icon">▾</span></div><div class="faq-a">Starter: actualización diaria automática. Pro: scraping bajo demanda en tiempo real más actualización diaria. Enterprise: frecuencia configurable incluyendo scraping continuo.</div></div>
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿El scraping puede afectar los sitios de mis competidores?<span class="faq-icon">▾</span></div><div class="faq-a">No. Usamos técnicas de scraping responsable: rate limiting, user agents estándar y solo lectura de datos públicos. El impacto es indistinguible de un visitante humano normal.</div></div>
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿Puedo cancelar en cualquier momento?<span class="faq-icon">▾</span></div><div class="faq-a">Sí, sin compromisos de permanencia. Cancelas desde tu cuenta y no se cobra el siguiente período. Antes de cancelar puedes exportar todo tu historial en JSON y Excel.</div></div>
+      <div class="faq-item"><div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">¿Mis datos están seguros?<span class="faq-icon">▾</span></div><div class="faq-a">Toda la información que configuras y los datos analizados son exclusivamente tuyos. No compartimos datos entre cuentas. Datos cifrados en reposo y en tránsito (TLS 1.3).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section" id="cta">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="cta-eyebrow"><span class="hero__eyebrow-dot"></span>Sin tarjeta de crédito · Cancela cuando quieras</div>
+      <h2 class="cta-title">Empieza a ganarle<br>a la competencia<br><span style="background:var(--g-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">hoy mismo.</span></h2>
+      <p class="cta-sub">14 días de prueba gratis. Configuración en menos de 5 minutos. Primer insight en menos de 10.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn--primary btn--xl">Crear cuenta gratis <span class="btn__arrow">→</span></a>
+        <a href="mailto:ventas@fulldash.io" class="btn btn--outline btn--xl">Hablar con el equipo</a>
+      </div>
+      <p class="cta-note">¿Tienes dudas? Escríbenos a <span>hola@fulldash.io</span> — respondemos en menos de 2 horas.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__main">
+      <div>
+        <div class="footer__brand-logo"><div class="footer__brand-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="footer__brand-name">FullDash</span></div>
+        <p class="footer__desc">Plataforma de market intelligence y SEO para e-commerce. Decisiones más rápidas, respaldadas por datos reales.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="FullDash en X (Twitter)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.738l7.728-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" class="footer__social" aria-label="FullDash en LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="#" class="footer__social" aria-label="FullDash en GitHub"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Producto</div>
+        <nav class="footer__links">
+          <a href="#features" class="footer__link">Funcionalidades</a>
+          <a href="#how-it-works" class="footer__link">Cómo funciona</a>
+          <a href="#pricing" class="footer__link">Precios</a>
+          <a href="#" class="footer__link">Changelog</a>
+          <a href="#" class="footer__link">Roadmap</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer__col-title">Empresa</div>
+        <nav class="footer__links">
+          <a href="#" class="footer__link">Acerca de</a>
+          <a href="#" class="footer__link">Blog</a>
+          <a href="mailto:hola@fulldash.io" class="footer__link">Contacto</a>
+          <a href="#" class="footer__link">Afiliados</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer__col-title">Soporte</div>
+        <nav class="footer__links">
+          <a href="#" class="footer__link">Documentación</a>
+          <a href="#" class="footer__link">Status</a>
+          <a href="mailto:soporte@fulldash.io" class="footer__link">Soporte técnico</a>
+          <a href="#" class="footer__link">API Reference</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">© 2026 FullDash. Todos los derechos reservados.</span>
+      <nav class="footer__legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos de uso</a>
+        <a href="#">Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>20);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>{el.classList.remove('open');el.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+  if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true')}
+}
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFaq(btn)}})
+});
+
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;const target=parseInt(el.dataset.target,10);
+    if(isNaN(target))return;
+    const suffix=el.textContent.replace(/[0-9]/g,'');
+    let start=0;const dur=1200;
+    const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1);const ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*target)+suffix;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);cntObs.unobserve(el);
+  })
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>cntObs.observe(el));
+
+// MOBILE MENU
+const hamburger=document.getElementById('nav-hamburger');
+const mobileMenu=document.getElementById('mobile-menu');
+function closeMobileMenu(){
+  hamburger.classList.remove('is-open');
+  mobileMenu.classList.remove('is-open');
+  hamburger.setAttribute('aria-expanded','false');
+  hamburger.setAttribute('aria-label','Abrir menú');
+  document.body.style.overflow='';
+}
+hamburger.addEventListener('click',()=>{
+  const isOpen=hamburger.classList.toggle('is-open');
+  mobileMenu.classList.toggle('is-open',isOpen);
+  hamburger.setAttribute('aria-expanded',String(isOpen));
+  hamburger.setAttribute('aria-label',isOpen?'Cerrar menú':'Abrir menú');
+  document.body.style.overflow=isOpen?'hidden':'';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
+</script>
+</body>
+</html>
