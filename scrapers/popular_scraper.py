@@ -12,18 +12,22 @@ logger = logging.getLogger(__name__)
 # ─── Configuración ────────────────────────────────────────────────────────────
 TIENDAS_SHOPIFY: dict[str, list[str]] = {
     "Elite Perfumes": [
-        "https://www.eliteperfumes.cl/collections/mas-vendidos",
+        "https://www.eliteperfumes.cl/collections/mas-vendidos?sort_by=best-selling",
     ],
     "Silk Perfumes": [
-        "https://silkperfumes.cl/collections/8-perfumes-de-hombres-mas-vendidos",
-        "https://silkperfumes.cl/collections/perfumes-de-mujer-mas-vendidos",
+        "https://silkperfumes.cl/collections/8-perfumes-de-hombres-mas-vendidos?sort_by=best-selling",
+        "https://silkperfumes.cl/collections/perfumes-de-mujer-mas-vendidos?sort_by=best-selling",
     ],
     "Lo Doro": [
-        "https://www.lodoro.cl/collections/los-mas-vendidos",
+        "https://www.lodoro.cl/collections/los-mas-vendidos?sort_by=best-selling",
     ],
     "Multimarcas": [
-        "https://multimarcasperfumes.cl/collections/productos-destacados",
+        "https://multimarcasperfumes.cl/collections/productos-destacados/?sort_by=best-selling",
     ],
+    "Deluxe Perfumes": [
+            "https://deluxeperfumes.cl/collections/lo-mas-vendido?sort_by=best-selling&grid=default",
+        ],
+        
 }
 
 LIMITE_POR_COLECCION = 50
